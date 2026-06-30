@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMP / PfMP Exam Prep</title>
+<style>
+  :root{
+    --ink:#1a2235; --paper:#f6f4ef; --card:#ffffff; --line:#e3ddd0;
+    --brand:#0f5b6e; --brand-2:#157a93; --accent:#c8772e; --good:#2e7d52;
+    --bad:#b5453a; --muted:#6c7385; --shadow:0 1px 3px rgba(26,34,53,.08),0 8px 24px rgba(26,34,53,.06);
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-size:15px}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 18px 60px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.4px}
+  .logo span{color:var(--brand)}
+  .pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--brand);color:#fff}
+  .pill.alt{background:#eef0f4;color:var(--muted)}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.5px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;gap:14px}
+  .modes{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:620px){.modes{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .mode{padding:20px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+  .mode:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(26,34,53,.1),0 14px 36px rgba(26,34,53,.1)}
+  .mode .ic{font-size:24px}
+  .mode .t{font-weight:700;font-size:17px;margin:10px 0 4px}
+  .mode .d{font-size:13px;color:var(--muted)}
+  .examsel{display:flex;gap:10px;margin-bottom:24px}
+  .examsel button{flex:1;padding:16px;border:2px solid var(--line);background:var(--card);border-radius:var(--r);font-weight:700;font-size:16px;color:var(--muted)}
+  .examsel button.on{border-color:var(--brand);background:#eef6f8;color:var(--brand)}
+  .examsel button .sm{display:block;font-size:12px;font-weight:500;margin-top:2px}
+  .btn{background:var(--brand);color:#fff;padding:11px 18px;font-weight:600}
+  .btn:hover{background:var(--brand-2)}
+  .btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+  .btn.sm{padding:7px 13px;font-size:13px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .between{justify-content:space-between}
+  .qbox{padding:24px}
+  .qmeta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+  .qmeta .dom{background:#eef0f4;padding:3px 10px;border-radius:999px;font-weight:600}
+  .qtext{font-size:18px;font-weight:600;margin-bottom:18px}
+  .opt{display:block;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;font-size:15px;transition:.12s}
+  .opt:hover{border-color:var(--brand-2)}
+  .opt.sel{border-color:var(--brand);background:#eef6f8}
+  .opt.correct{border-color:var(--good);background:#eaf6ef}
+  .opt.wrong{border-color:var(--bad);background:#fbeceb}
+  .opt .k{font-weight:700;margin-right:8px}
+  .expl{margin-top:6px;padding:14px 16px;border-radius:11px;background:#fcf8f1;border:1px solid #f0e4cf;font-size:14px}
+  .expl b{color:var(--accent)}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;background:var(--ink);color:#fff;padding:6px 12px;border-radius:8px}
+  .timer.warn{background:var(--bad)}
+  .flagbtn{background:transparent;border:1px solid var(--line);padding:7px 12px;font-size:13px;border-radius:8px;color:var(--muted)}
+  .flagbtn.on{background:#fff6e9;border-color:var(--accent);color:var(--accent)}
+  .progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .progress>i{display:block;height:100%;background:var(--brand);transition:width .3s}
+  .stat{padding:18px}
+  .stat .big{font-size:30px;font-weight:800;letter-spacing:-1px}
+  .stat .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .bar{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+  .bar .name{width:160px;flex-shrink:0}
+  @media(max-width:620px){.bar .name{width:110px;font-size:13px}}
+  .bar .track{flex:1;height:9px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar .track>i{display:block;height:100%;background:var(--brand)}
+  .bar .pct{width:46px;text-align:right;font-weight:600}
+  textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:inherit;font-size:14px;resize:vertical}
+  .note{font-size:13px;color:var(--muted)}
+  .center{text-align:center}
+  .scorebig{font-size:54px;font-weight:800;letter-spacing:-2px}
+  .pass{color:var(--good)} .fail{color:var(--bad)}
+  .domlist{display:grid;gap:10px;margin-bottom:20px}
+  .domlist button{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--line);background:var(--card);border-radius:11px;font-weight:600;font-size:15px;text-align:left}
+  .domlist button:hover{border-color:var(--brand)}
+  .domlist .c{font-size:12px;color:var(--muted);font-weight:500}
+  .hidden{display:none}
+  .upload{border:2px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;background:var(--card)}
+  .upload.drag{border-color:var(--brand);background:#eef6f8}
+  code{background:#eef0f4;padding:2px 6px;border-radius:5px;font-size:13px}
+  pre{background:var(--ink);color:#e9eef5;padding:14px;border-radius:10px;overflow:auto;font-size:12px}
+  .back{background:transparent;color:var(--muted);font-size:14px;padding:6px 0}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1}
+  svg .ln{fill:none;stroke:var(--brand);stroke-width:2.5}
+  svg .dt{fill:var(--brand)}
+  svg .ax{stroke:var(--line)}
+  svg text{font-size:11px;fill:var(--muted)}
+
+  /* ---- Pearson VUE-style exam chrome ---- */
+  body.examing{background:#e9ebef}
+  body.examing .wrap{max-width:100%;padding:0;min-height:100vh;display:flex;flex-direction:column}
+  body.examing > .wrap > header.top{display:none}
+  /* ===== Classic Pearson VUE look ===== */
+  .exam-shell{display:flex;flex-direction:column;min-height:100vh;background:#d7dde4;font-family:Arial,Helvetica,'Segoe UI',sans-serif}
+  /* top title band — deep blue with thin light-blue underline */
+  .exam-bar{background:#1456a0;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:7px 14px;font-size:13px;border-bottom:3px solid #7fb2e6;flex-wrap:wrap;gap:8px}
+  .exam-bar .ttl{font-weight:700;letter-spacing:.2px;text-transform:uppercase;font-size:12.5px}
+  .exam-bar .cand{font-size:12px;color:#cfe1f5;display:flex;flex-direction:column;text-align:right;line-height:1.3}
+  .exam-bar .cand b{color:#fff}
+  /* status strip — light gray with question counter + clock, like Pearson */
+  .exam-status{background:#eef1f4;border-bottom:1px solid #b9c2cd;display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-size:13px;color:#243447;flex-wrap:wrap;gap:8px}
+  .exam-status .qcount{font-weight:700;color:#1456a0}
+  .exam-clock{display:flex;align-items:center;gap:7px;font-weight:700;color:#243447}
+  .exam-clock .lbl{font-weight:400;color:#5a6675;text-transform:uppercase;font-size:11px;letter-spacing:.4px}
+  .exam-clock .val{background:#fff;border:1px solid #b9c2cd;border-radius:3px;padding:3px 10px;font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
+  .exam-clock.warn .val{background:#c0392b;color:#fff;border-color:#a5322a;animation:pulse 1.5s infinite}
+  @keyframes pulse{50%{opacity:.6}}
+  /* PMI-style icon toolbar */
+  .exam-tools{background:#f6f7f9;border-bottom:1px solid #b9c2cd;display:flex;align-items:center;gap:2px;padding:4px 10px;flex-wrap:wrap}
+  .tbtn{background:transparent;border:1px solid transparent;border-radius:4px;padding:4px 8px;display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:#33414f;font-size:10.5px;font-weight:600;min-width:52px;line-height:1.1}
+  .tbtn .ico{font-size:17px;line-height:1}
+  .tbtn:hover{background:#e3e8ee;border-color:#c2cbd5}
+  .tbtn.on{background:#dceaf8;border-color:#7fb2e6;color:#1456a0}
+  .tbtn:disabled{opacity:.4;cursor:not-allowed}
+  .tsep{width:1px;align-self:stretch;background:#cdd4dc;margin:3px 5px}
+  /* content area: white paper card on gray */
+  .exam-body{flex:1;padding:22px 18px;width:100%;max-width:900px;margin:0 auto}
+  .exam-paper{background:#fff;border:1px solid #b9c2cd;border-radius:2px;padding:26px 28px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .exam-q{font-size:15.5px;font-weight:400;line-height:1.7;margin-bottom:22px;color:#1c2733}
+  .exam-opts{display:flex;flex-direction:column;gap:0}
+  .exam-opt{display:flex;align-items:flex-start;gap:11px;padding:10px 10px;border:1px solid transparent;cursor:pointer;font-size:14.5px;transition:background .1s}
+  .exam-opt:hover{background:#eef5fb}
+  .exam-opt.sel{background:#dceaf8;border-color:#9cc4e6}
+  .exam-opt input{margin-top:2px;width:16px;height:16px;accent-color:#1456a0;flex-shrink:0}
+  .exam-opt .lab{flex:1;line-height:1.55}
+  .exam-opt .lab .k{font-weight:700;margin-right:8px;color:#33414f}
+  /* bottom navigation bar — blue buttons, square */
+  .exam-foot{background:#eef1f4;border-top:1px solid #b9c2cd;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;bottom:0}
+  .exam-foot .navbtns{display:flex;gap:8px}
+  .ebtn{background:#1456a0;color:#fff;padding:8px 20px;font-weight:600;font-size:13.5px;border-radius:3px;border:1px solid #0f4584}
+  .ebtn:hover{background:#10468a}
+  .ebtn:disabled{background:#aeb6c0;border-color:#9aa3ad;cursor:not-allowed}
+  .ebtn.alt{background:#fff;color:#1456a0;border:1px solid #9aa9ba}
+  .ebtn.alt:hover{background:#eaf1f8}
+  .ebtn.warn{background:#c0392b;border-color:#a5322a}
+  .ebtn.warn:hover{background:#a93226}
+  /* item review grid */
+  .review-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:7px;margin:18px 0}
+  .rg-cell{aspect-ratio:1;border:1px solid #9aa9ba;border-radius:2px;background:#fff;font-weight:700;font-size:13px;color:#1456a0;position:relative;display:flex;align-items:center;justify-content:center}
+  .rg-cell:hover{border-color:#1456a0;box-shadow:0 0 0 1px #1456a0 inset}
+  .rg-cell.answered{background:#1456a0;color:#fff;border-color:#1456a0}
+  .rg-cell.unanswered{background:#fff}
+  .rg-cell .flag{position:absolute;top:-6px;right:-5px;font-size:12px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#33414f;margin-bottom:8px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:15px;height:15px;border-radius:2px;display:inline-block;border:1px solid #9aa9ba}
+  .modal{position:fixed;inset:0;background:rgba(20,40,70,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
+  .modal .box{background:#fff;border:1px solid #b9c2cd;border-radius:4px;max-width:440px;width:100%;padding:24px;text-align:center}
+  .strike{text-decoration:line-through;opacity:.45}
+  /* font scale */
+  .exam-body.fs0{font-size:13.5px}.exam-body.fs1{font-size:15px}.exam-body.fs2{font-size:18px}.exam-body.fs3{font-size:21px}
+  .exam-body.fs0 .exam-q,.exam-body.fs1 .exam-q,.exam-body.fs2 .exam-q,.exam-body.fs3 .exam-q{font-size:1.02em}
+  /* break screen */
+  .break-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:#1456a0;color:#fff}
+  .break-screen .bigclock{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-2px;margin:14px 0}
+  .break-screen .bigclock.warn{color:#ffd2cc}
+  .break-screen .note2{color:#cfe1f5;max-width:430px;line-height:1.6}
+  @media(max-width:620px){.exam-body{padding:14px 10px}.exam-paper{padding:18px 16px}.exam-bar .ttl{font-size:11px}.tbtn{min-width:46px;font-size:10px}}
+
+  /* highlight / underline / strikethrough marks */
+  .hl{background:#fff04a;border-radius:1px}
+  .ul{text-decoration:underline;text-decoration-color:#1456a0;text-decoration-thickness:2px}
+  .st{text-decoration:line-through;text-decoration-color:#c0392b;text-decoration-thickness:2px}
+  .ul.st{text-decoration:underline line-through;text-decoration-color:#1456a0}
+  .tool-cursor{cursor:text}
+  .exam-opt .strikebtn{flex-shrink:0;background:transparent;border:1px solid #c4cad4;color:#6c7385;width:24px;height:24px;border-radius:3px;font-size:12px;padding:0;line-height:1}
+  .exam-opt .strikebtn:hover{border-color:#c0392b;color:#c0392b}
+  /* calculator — light Windows-style like the real exam */
+  .calc{position:fixed;z-index:70;width:230px;background:#ece9e0;border:1px solid #8a8a8a;border-radius:3px;box-shadow:0 10px 34px rgba(0,0,0,.35);overflow:hidden;user-select:none;font-family:Tahoma,Arial,sans-serif}
+  .calc .cbar{background:linear-gradient(#1456a0,#0f4584);color:#fff;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;cursor:move;font-size:12px;font-weight:700}
+  .calc .cbar button{background:transparent;color:#cfe1f5;font-size:15px;padding:0;width:20px;height:20px}
+  .calc .cdisp{background:#fff;color:#111;text-align:right;font-size:22px;font-variant-numeric:tabular-nums;padding:8px 10px;margin:8px;border:1px solid #9aa3ad;border-radius:2px;min-height:24px;overflow:hidden;word-break:break-all}
+  .calc .ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:0 8px 10px}
+  .calc .ckeys button{background:#f7f6f2;color:#1c2733;border:1px solid #adadad;border-radius:3px;height:34px;font-size:14px;font-weight:600}
+  .calc .ckeys button:hover{background:#fff;border-color:#1456a0}
+  .calc .ckeys button:active{background:#e3e8ee}
+  .calc .ckeys button.op{color:#1456a0}
+  .calc .ckeys button.eq{background:#1456a0;color:#fff;border-color:#0f4584}
+  .calc .ckeys button.eq:hover{background:#10468a}
+  .calc .ckeys button.fn{color:#c0392b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">Prep<span>PM</span></div>
+    <div class="row">
+      <span id="examPill" class="pill">PMP</span>
+      <button class="btn sm ghost" onclick="go('home')">Home</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ---------- Exam configuration ---------- */
+const EXAMS = {
+  PMP: {
+    name:"PMP", full:"Project Management Professional",
+    mockCount:180, mockMin:230, pass:0.70,
+    breaks:[{after:60,sec:600},{after:120,sec:600}],
+    domains:[
+      {key:"People",       label:"People",        w:.42},
+      {key:"Process",      label:"Process",       w:.50},
+      {key:"BusinessEnv",  label:"Business Environment",       w:.08},
+    ]
+  },
+  PfMP: {
+    name:"PfMP", full:"Portfolio Management Professional",
+    mockCount:170, mockMin:240, pass:0.70,
+    breaks:[],
+    domains:[
+      {key:"Strategic",   label:"Strategic Alignment",        w:.25},
+      {key:"Governance",  label:"Governance",                 w:.20},
+      {key:"Performance", label:"Portfolio Performance",      w:.25},
+      {key:"Risk",        label:"Portfolio Risk Mgmt",        w:.15},
+      {key:"Comms",       label:"Communications Mgmt",        w:.15},
+    ]
+  }
+};
+
+/* ---------- Sample question bank (replace with your file) ---------- */
+const SEED = {
+  PMP:[
+    {dom:"People", q:"A key team member keeps missing the daily standup, affecting progress. What should the PM do FIRST?",
+     opts:["Escalate to the sponsor immediately","Talk privately to understand the cause","Replace the team member","Ignore it since it is not mandatory"],
+     ans:1, ex:"Servant leadership favors direct dialogue to understand the root cause before escalating."},
+    {dom:"People", q:"A newly formed team is in conflict, arguing over roles. In Tuckman's model, which stage is it in?",
+     opts:["Forming","Storming","Norming","Performing"],
+     ans:1, ex:"Storming is the conflict stage where members clash over roles and ways of working."},
+    {dom:"Process", q:"A scope change is requested mid-project. What is the correct process to handle it?",
+     opts:["Implement right away if the client asks","Route it through Integrated Change Control","Reject all changes","Wait until the end of the project"],
+     ans:1, ex:"All changes must go through Integrated Change Control to assess impact on the baseline before approval."},
+    {dom:"Process", q:"Given EV=800, PV=1000, AC=900, what does the SPI indicate?",
+     opts:["SPI=0.8 — behind schedule","SPI=1.25 — ahead of schedule","SPI=0.89 — over budget","SPI=1.0 — on plan"],
+     ans:0, ex:"SPI = EV/PV = 800/1000 = 0.8 (<1), meaning the project is behind the planned schedule."},
+    {dom:"BusinessEnv", q:"The organization adopts a new compliance regulation mid-project. What should the PM do first?",
+     opts:["Ignore it as out of scope","Assess the impact on the project and update the plan","Cancel the project","Wait for an audit"],
+     ans:1, ex:"Enterprise environmental factors (EEFs) such as compliance rules must be assessed and reflected in the project plan."},
+  ],
+  PfMP:[
+    {dom:"Strategic", q:"A portfolio component no longer aligns with the organization's strategy. What is the appropriate action?",
+     opts:["Continue because of sunk investment","Propose removing/rebalancing the portfolio","Increase its budget","Switch to another project"],
+     ans:1, ex:"Portfolio management emphasizes Strategic Alignment — remove or rebalance components that no longer create strategic value."},
+    {dom:"Governance", q:"What is the portfolio decision-making body usually called?",
+     opts:["Scrum Team","Portfolio Governance Board","A single project's Change Control Board","Operational PMO"],
+     ans:1, ex:"The Portfolio Governance Board oversees, approves, and prioritizes portfolio components."},
+    {dom:"Performance", q:"Which metric best reflects the value the portfolio delivers to leadership?",
+     opts:["Lines of code","ROI / Benefit Realization","Number of meetings","Headcount"],
+     ans:1, ex:"Portfolio Performance is measured by benefit realization such as ROI and NPV tied to strategic goals."},
+    {dom:"Risk", q:"How does portfolio-level risk mainly differ from project-level risk?",
+     opts:["There is no difference","It focuses on strategic/portfolio-wide impact","It only concerns cost","It is handled only by the PM"],
+     ans:1, ex:"Portfolio Risk takes an aggregate view, assessing cross-component impacts against strategic objectives."},
+    {dom:"Comms", q:"A senior stakeholder requests a portfolio status report. What is the best approach?",
+     opts:["Send all raw data","Provide a summary tailored to their information needs","Do not report","Report only when there is a problem"],
+     ans:1, ex:"Communications Management is based on stakeholder needs analysis, delivering the right information to the right audience."},
+  ]
+};
+
+/* ---------- State & storage ---------- */
+let exam = "PMP";
+let bank = loadBank();
+const STORE = "preppm_v1";
+let store = loadStore();
+function loadStore(){ try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return {}} }
+function saveStore(){ try{localStorage.setItem(STORE,JSON.stringify(store))}catch(e){} }
+function loadBank(){
+  try{ const b=JSON.parse(localStorage.getItem("preppm_bank")); if(b&&b.PMP&&b.PfMP) return b; }catch(e){}
+  return JSON.parse(JSON.stringify(SEED));
+}
+function saveBank(){ try{localStorage.setItem("preppm_bank",JSON.stringify(bank))}catch(e){} }
+store.flags = store.flags||{}; store.notes = store.notes||{}; store.attempts = store.attempts||[];
+
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1900); }
+function setExam(e){ exam=e; document.getElementById('examPill').textContent=e; go('home'); }
+const view = ()=>document.getElementById('view');
+const esc = s=>(s+"").replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function domLabel(k){ return (EXAMS[exam].domains.find(d=>d.key===k)||{}).label||k; }
+function qid(qObj,i){ return exam+"_"+qObj.dom+"_"+i; }
+
+/* ---------- Router ---------- */
+function go(v,arg){ ROUTES[v](arg); window.scrollTo(0,0); }
+
+const ROUTES = {
+  home(){
+    view().innerHTML = `
+      <h1>${EXAMS[exam].name} Exam Prep</h1>
+      <p class="sub">${EXAMS[exam].full} — choose an exam and a study mode.</p>
+      <div class="examsel">
+        <button class="${exam==='PMP'?'on':''}" onclick="setExam('PMP')">PMP<span class="sm">Project Management Professional</span></button>
+        <button class="${exam==='PfMP'?'on':''}" onclick="setExam('PfMP')">PfMP<span class="sm">Portfolio Management Professional</span></button>
+      </div>
+      <div class="grid modes">
+        <button class="mode" onclick="go('domains')"><div class="ic">📚</div><div class="t">Practice by domain</div><div class="d">Pick a domain; see the answer and explanation right away.</div></button>
+        <button class="mode" onclick="go('mockStart')"><div class="ic">⏱️</div><div class="t">Mock exam</div><div class="d">${EXAMS[exam].mockCount} questions / ${EXAMS[exam].mockMin} min, with countdown timer.</div></button>
+        <button class="mode" onclick="go('stats')"><div class="ic">📊</div><div class="t">Statistics</div><div class="d">Scores by domain and a trend chart.</div></button>
+        <button class="mode" onclick="go('flagged')"><div class="ic">🔖</div><div class="t">Flagged questions</div><div class="d">Review flagged questions and your notes.</div></button>
+      </div>
+      <div class="row between" style="margin-top:18px">
+        <span class="note">The bank currently has ${bank[exam].length} ${exam} questions.</span>
+        <button class="btn sm ghost" onclick="go('import')">⬆ Upload questions</button>
+      </div>`;
+  },
+
+  domains(){
+    const counts = {};
+    bank[exam].forEach(q=>counts[q.dom]=(counts[q.dom]||0)+1);
+    const list = EXAMS[exam].domains.map(d=>`
+      <button onclick="go('practice','${d.key}')">
+        <span>${d.label}</span>
+        <span class="c">${counts[d.key]||0} questions · ${Math.round(d.w*100)}%</span>
+      </button>`).join("");
+    view().innerHTML = `
+      <button class="back" onclick="go('home')">← Home</button>
+      <h1>Practice by domain</h1>
+      <p class="sub">Practice mode: shows the answer and explanation right after you respond.</p>
+      <div class="domlist">${list}
+        <button onclick="go('practice','ALL')"><span>All domains</span><span class="c">${bank[exam].length} questions</span></button>
+      </div>`;
+  },
+
+  practice(dom){ runQuiz(buildSet(dom), {mode:'practice', dom}); },
+
+  mockStart(){
+    const E=EXAMS[exam];
+    const avail=bank[exam].length;
+    const SECP=72; // 1.2 minutes per question
+    const quick=[10,20,30,50];
+    const quickBtns=quick.map(n=>{
+      const usable=Math.min(n,avail);
+      const dis = avail<1 ? 'disabled' : '';
+      const note = avail<n ? `<span class="c">only ${usable} in bank</span>` : `<span class="c">${Math.round(n*SECP/60)} min · 1.2 min/q</span>`;
+      return `<button onclick="go('mockRun','${n}')" ${dis}><span>${n} questions</span>${note}</button>`;
+    }).join("");
+    view().innerHTML = `
+      <button class="back" onclick="go('home')">← Home</button>
+      <h1>Mock exam — ${E.name}</h1>
+      <p class="sub">Interface that simulates real Pearson VUE exam conditions.</p>
+
+      <div class="card stat" style="margin-bottom:16px">
+        <div class="lbl" style="margin-bottom:10px">Quick mock tests · 1.2 min per question</div>
+        <div class="domlist">${quickBtns}</div>
+      </div>
+
+      <div class="card stat" style="margin-bottom:16px">
+        <div class="lbl" style="margin-bottom:10px">Full exam</div>
+        <div class="row between"><span>Questions</span><b>${Math.min(E.mockCount,avail)} ${avail<E.mockCount?'(limited by bank size)':''}</b></div>
+        <div class="row between" style="margin-top:8px"><span>Time</span><b>${E.mockMin} min</b></div>
+        <div class="row between" style="margin-top:8px"><span>Passing score</span><b>${Math.round(E.pass*100)}%</b></div>
+        <button class="btn" style="margin-top:14px" onclick="go('mockRun','full')">Start full exam</button>
+      </div>
+
+      <div class="card stat" style="margin-bottom:16px">
+        <div class="lbl" style="margin-bottom:10px">Real test-center features</div>
+        <ul style="margin:0;padding-left:20px;font-size:14px;color:var(--muted);line-height:1.8">
+          <li>Full-screen exam bar with countdown timer (flashes red under 5 minutes)</li>
+          <li><b>Mark for review</b> on each question</li>
+          <li><b>Question list</b> showing answered/unanswered status and flagged items</li>
+          <li>Previous/Next navigation, jump to any question</li>
+          <li>Increase / decrease font size right on the toolbar</li>
+          <li>Draggable calculator, plus highlight, underline and strikethrough on the question text</li>
+          ${(E.breaks&&E.breaks.length)?`<li>Allowed breaks: ${E.breaks.length} × ${Math.round(E.breaks[0].sec/60)} min — the exam clock pauses (full exam only)</li>`:`<li>This exam has no scheduled breaks</li>`}
+          <li>Confirmation before submitting; auto-submit when time runs out</li>
+        </ul>
+      </div>
+      <p class="note">Answers and explanations appear only after you submit.</p>`;
+  },
+  mockRun(arg){
+    const E=EXAMS[exam];
+    const avail=bank[exam].length;
+    const SECP=72; // 1.2 minutes per question
+    let count, timeSec, label;
+    if(arg==='full' || arg==null){
+      count=Math.min(E.mockCount,avail); timeSec=E.mockMin*60; label='full';
+    }else{
+      const n=parseInt(arg,10); count=Math.min(n,avail); timeSec=count*SECP; label=n+'q';
+    }
+    const set = shuffle(bank[exam].map((q,i)=>({q,i}))).slice(0,count);
+    runQuiz(set, {mode:'mock', dom:'ALL', timeSec, quick: label!=='full'});
+  },
+
+  stats(){
+    const att = store.attempts.filter(a=>a.exam===exam);
+    const E=EXAMS[exam];
+    const totQ = att.reduce((s,a)=>s+a.total,0), totC=att.reduce((s,a)=>s+a.correct,0);
+    const overall = totQ?Math.round(totC/totQ*100):0;
+    // per-domain aggregate
+    const dom={}; att.forEach(a=>{for(const k in a.byDom){dom[k]=dom[k]||{c:0,t:0};dom[k].c+=a.byDom[k].c;dom[k].t+=a.byDom[k].t;}});
+    const bars = E.domains.map(d=>{const x=dom[d.key]||{c:0,t:0};const p=x.t?Math.round(x.c/x.t*100):0;
+      return `<div class="bar"><span class="name">${d.label}</span><span class="track"><i style="width:${p}%;background:${p>=70?'var(--good)':p>=50?'var(--accent)':'var(--bad)'}"></i></span><span class="pct">${p}%</span></div>`;}).join("");
+    const trend = att.slice(-10).map(a=>Math.round(a.correct/a.total*100));
+    view().innerHTML = `
+      <button class="back" onclick="go('home')">← Home</button>
+      <h1>Statistics — ${E.name}</h1>
+      <p class="sub">Aggregated from practice and mock sessions saved on this device.</p>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:18px">
+        <div class="card stat"><div class="lbl">Accuracy</div><div class="big">${overall}%</div></div>
+        <div class="card stat"><div class="lbl">Questions done</div><div class="big">${totQ}</div></div>
+        <div class="card stat"><div class="lbl">Attempts</div><div class="big">${att.length}</div></div>
+      </div>
+      <div class="card stat" style="margin-bottom:18px"><div class="lbl" style="margin-bottom:10px">By domain</div>${bars||'<span class="note">No data yet.</span>'}</div>
+      <div class="card stat"><div class="lbl" style="margin-bottom:10px">Trend of last 10 attempts</div>${trendSVG(trend)}</div>
+      ${att.length?`<button class="btn ghost sm" style="margin-top:16px" onclick="resetStats()">Clear statistics</button>`:''}`;
+  },
+
+  flagged(){
+    const items=[];
+    bank[exam].forEach((q,i)=>{const id=qid(q,i); if(store.flags[id]) items.push({q,i,id});});
+    const html = items.length? items.map(({q,i,id})=>`
+      <div class="card qbox" style="margin-bottom:14px">
+        <div class="qmeta"><span class="dom">${domLabel(q.dom)}</span></div>
+        <div class="qtext">${esc(q.q)}</div>
+        <div class="opt correct"><span class="k">✔</span>${esc(q.opts[q.ans])}</div>
+        ${q.ex?`<div class="expl"><b>Explanation:</b> ${esc(q.ex)}</div>`:''}
+        ${store.notes[id]?`<div class="expl" style="background:#eef6f8;border-color:#cfe3ea"><b>Note:</b> ${esc(store.notes[id])}</div>`:''}
+        <button class="flagbtn on" style="margin-top:10px" onclick="toggleFlag('${id}');go('flagged')">Unflag</button>
+      </div>`).join("") : '<p class="note">No questions flagged yet. While practicing, tap the flag button to save questions to review.</p>';
+    view().innerHTML = `<button class="back" onclick="go('home')">← Home</button><h1>Flagged questions</h1><p class="sub">${items.length} questions flagged for review.</p>${html}`;
+  },
+
+  import(){
+    view().innerHTML = `
+      <button class="back" onclick="go('home')">← Home</button>
+      <h1>Upload questions</h1>
+      <p class="sub">Supports JSON and CSV. The file replaces the current ${exam} question bank (stored on this device).</p>
+      <div id="drop" class="upload">
+        <p style="font-size:15px;margin:0 0 12px"><b>Drag and drop a file here</b> or choose from your device</p>
+        <input type="file" id="file" accept=".json,.csv" style="display:none">
+        <button class="btn" onclick="document.getElementById('file').click()">Choose file</button>
+        <p class="note" style="margin-top:12px">Importing into bank: <b>${exam}</b></p>
+      </div>
+      <h3 style="margin-top:26px">JSON format</h3>
+      <pre>[
+  {
+    "dom": "${EXAMS[exam].domains[0].key}",
+    "q": "Question text?",
+    "opts": ["Option A","B","C","D"],
+    "ans": 1,
+    "ex": "Answer explanation (optional)"
+  }
+]</pre>
+      <p class="note"><code>ans</code> is the correct option index, starting at 0. Valid <code>dom</code> values: ${EXAMS[exam].domains.map(d=>'<code>'+d.key+'</code>').join(', ')}.</p>
+      <h3 style="margin-top:20px">CSV format</h3>
+      <pre>dom,q,optA,optB,optC,optD,ans,ex
+${EXAMS[exam].domains[0].key},"Question?","A","B","C","D",2,"Explanation"</pre>
+      <p class="note"><code>ans</code> in CSV is 1–4 (A=1). Wrap values containing commas in double quotes.</p>`;
+    setupDrop();
+  }
+};
+
+/* ---------- Quiz engine ---------- */
+function buildSet(dom){
+  let arr = bank[exam].map((q,i)=>({q,i}));
+  if(dom && dom!=='ALL') arr = arr.filter(x=>x.q.dom===dom);
+  return shuffle(arr);
+}
+let QZ=null;
+function runQuiz(set, cfg){
+  if(!set.length){ toast('No questions available for this selection.'); go('home'); return; }
+  QZ={set, cfg, idx:0, answers:Array(set.length).fill(null), revealed:Array(set.length).fill(false),
+      marked:Array(set.length).fill(false), struck:set.map(()=>({})), timer:null, left:cfg.timeSec||0,
+      fontScale:1, breakTimer:null, breaksUsed:{}, tool:null, calc:false};
+  if(cfg.mode==='mock'){ document.body.classList.add('examing'); } else { document.body.classList.remove('examing'); }
+  if(cfg.timeSec){ QZ.timer=setInterval(tick,1000); }
+  cfg.mode==='mock' ? renderExamQ() : renderQ();
+}
+function tick(){ QZ.left--; const el=document.getElementById('tmr'); if(el){el.textContent=fmt(QZ.left);el.classList.toggle('warn',QZ.left<300);} if(QZ.left<=0){clearInterval(QZ.timer);submitExam(true);} }
+function fmt(s){const m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x;}
+
+function renderQ(){
+  const {set,cfg,idx,answers,revealed}=QZ;
+  const {q,i}=set[idx]; const id=qid(q,i);
+  const sel=answers[idx], rev=revealed[idx];
+  const opts=q.opts.map((o,k)=>{
+    let cls='opt';
+    if(cfg.mode==='practice'&&rev){ if(k===q.ans)cls+=' correct'; else if(k===sel)cls+=' wrong'; }
+    else if(k===sel)cls+=' sel';
+    return `<button class="${cls}" onclick="pick(${k})"><span class="k">${'ABCD'[k]}.</span>${esc(o)}</button>`;
+  }).join("");
+  const flagged=!!store.flags[id];
+  view().innerHTML = `
+    <div class="row between" style="margin-bottom:14px">
+      <button class="back" onclick="quitQuiz()">← Exit</button>
+      ${cfg.timeSec?`<span id="tmr" class="timer ${QZ.left<300?'warn':''}">${fmt(QZ.left)}</span>`:`<span class="pill alt">${cfg.mode==='practice'?'Practice':'Mock'}</span>`}
+    </div>
+    <div class="progress"><i style="width:${(idx+1)/set.length*100}%"></i></div>
+    <div class="card qbox">
+      <div class="qmeta">
+        <span class="dom">${domLabel(q.dom)}</span>
+        <span>Question ${idx+1} / ${set.length}</span>
+      </div>
+      <div class="qtext">${esc(q.q)}</div>
+      ${opts}
+      ${(cfg.mode==='practice'&&rev&&q.ex)?`<div class="expl"><b>Explanation:</b> ${esc(q.ex)}</div>`:''}
+      <div class="row between" style="margin-top:16px">
+        <button class="flagbtn ${flagged?'on':''}" onclick="toggleFlag('${id}');renderQ()">${flagged?'🔖 Flagged':'🔖 Flag'}</button>
+        <div class="row">
+          ${idx>0?`<button class="btn ghost sm" onclick="nav(-1)">Previous</button>`:''}
+          ${idx<set.length-1?`<button class="btn sm" onclick="nav(1)">Next</button>`:`<button class="btn sm" onclick="finishQuiz()">Submit</button>`}
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <textarea rows="2" placeholder="Note for this question..." onchange="saveNote('${id}',this.value)">${esc(store.notes[id]||'')}</textarea>
+      </div>
+    </div>`;
+}
+function pick(k){
+  const {cfg,idx,answers,revealed}=QZ;
+  answers[idx]=k;
+  if(cfg.mode==='practice'){ revealed[idx]=true; }
+  renderQ();
+}
+function nav(d){ QZ.idx=Math.max(0,Math.min(QZ.set.length-1,QZ.idx+d)); renderQ(); }
+function quitQuiz(){ if(QZ){ if(QZ.timer)clearInterval(QZ.timer); if(QZ.breakTimer)clearInterval(QZ.breakTimer); } document.getElementById('calcWin')?.remove(); QZ=null; document.body.classList.remove('examing'); go('home'); }
+
+/* ---------- Pearson VUE-style exam mode ---------- */
+function renderExamQ(){
+  const {set,idx,answers,marked,struck}=QZ;
+  const {q}=set[idx];
+  const E=EXAMS[exam];
+  const cur = (QZ.tool? ' tool-cursor':'');
+  const opts=q.opts.map((o,k)=>{
+    const isSel=answers[idx]===k, isStruck=struck[idx][k];
+    return `<label class="exam-opt ${isSel?'sel':''}">
+      <input type="radio" name="eopt" ${isSel?'checked':''} onchange="pickExam(${k})">
+      <span class="lab"><span class="k">${'ABCD'[k]}.</span><span class="${cur}" data-mark="o${k}">${markup(o,'o'+k)}</span></span>
+    </label>`;
+  }).join("");
+  view().innerHTML = `
+   <div class="exam-shell">
+    <div class="exam-bar">
+      <span class="ttl">${E.full} (${E.name})</span>
+      <div class="cand">Candidate: <b>${esc(store.candName||'Candidate')}</b> · ID: ${esc(store.candId||'PMI-0000')}</div>
+    </div>
+    <div class="exam-status">
+      <span class="qcount">Question ${idx+1} / ${set.length}</span>
+      <span id="tmr" class="exam-clock ${QZ.left<300?'warn':''}"><span class="lbl">Time remaining</span><span class="val">${fmt(QZ.left)}</span></span>
+    </div>
+    <div class="exam-tools">
+      <button class="tbtn ${marked[idx]?'on':''}" onclick="toggleMark()" title="Mark this question for review"><span class="ico">${marked[idx]?'🚩':'🏳'}</span>Mark</button>
+      <span class="tsep"></span>
+      <button class="tbtn ${QZ.tool==='hl'?'on':''}" onclick="setTool('hl')" title="Highlight the selected text"><span class="ico">🖍</span>Highlight</button>
+      <button class="tbtn ${QZ.tool==='ul'?'on':''}" onclick="setTool('ul')" title="Underline the selected text"><span class="ico">U̲</span>Underline</button>
+      <button class="tbtn ${QZ.tool==='st'?'on':''}" onclick="setTool('st')" title="Strike through the selected text"><span class="ico">S̶</span>Strikethrough</button>
+      <button class="tbtn" onclick="clearMarks()" title="Clear highlight / underline on this question"><span class="ico">🧽</span>Clear</button>
+      <span class="tsep"></span>
+      <button class="tbtn ${QZ.calc?'on':''}" onclick="toggleCalc()" title="Calculator"><span class="ico">🖩</span>Calculator</button>
+      <span class="tsep"></span>
+      <button class="tbtn" onclick="fontScale(1)" ${QZ.fontScale>=3?'disabled':''} title="Increase font size"><span class="ico">A⁺</span>Zoom in</button>
+      <button class="tbtn" onclick="fontScale(-1)" ${QZ.fontScale<=0?'disabled':''} title="Decrease font size"><span class="ico">A⁻</span>Zoom out</button>
+      ${breakAvailable()!=null?`<span class="tsep"></span><button class="tbtn" onclick="startBreak()" title="Take an allowed break"><span class="ico">⏸</span>Break</button>`:''}
+    </div>
+    <div class="exam-body fs${QZ.fontScale}">
+      <div class="exam-paper">
+        <div class="exam-q${cur}" data-mark="q">${markup(q.q,'q')}</div>
+        <div class="exam-opts">${opts}</div>
+      </div>
+    </div>
+    <div class="exam-foot">
+      <button class="ebtn alt" onclick="examReview()">Review / Question list</button>
+      <div class="navbtns">
+        <button class="ebtn alt" onclick="examNav(-1)" ${idx===0?'disabled':''}>‹ Previous</button>
+        ${idx<set.length-1
+          ? `<button class="ebtn" onclick="examNav(1)">Next ›</button>`
+          : `<button class="ebtn warn" onclick="examReview()">End exam</button>`}
+      </div>
+    </div>
+   </div>`;
+  attachMarkHandlers();
+}
+function fontScale(d){ QZ.fontScale=Math.max(0,Math.min(3,QZ.fontScale+d)); renderExamQ(); }
+
+/* ---- Highlight / Underline / Strikethrough marks ----
+   Marks stored per question as { region: [ {start,end,type} ] } over plain text. */
+function curMarks(){ QZ.marks=QZ.marks||{}; const k=QZ.idx; QZ.marks[k]=QZ.marks[k]||{}; return QZ.marks[k]; }
+function markup(text, region){
+  const m=(QZ.marks&&QZ.marks[QZ.idx]&&QZ.marks[QZ.idx][region])||[];
+  if(!m.length) return esc(text);
+  // build boundary map: for each char, collect active types (bit1=hl, bit2=ul, bit4=st)
+  const bit={hl:1,ul:2,st:4};
+  const types=new Array(text.length).fill(0);
+  m.forEach(r=>{ for(let i=r.start;i<r.end&&i<text.length;i++){ types[i]|=(bit[r.type]||0);} });
+  let out='',i=0;
+  while(i<text.length){
+    const t=types[i]; let j=i; while(j<text.length&&types[j]===t)j++;
+    const seg=esc(text.slice(i,j));
+    if(t===0) out+=seg;
+    else{ const cls=[t&1&&'hl',t&2&&'ul',t&4&&'st'].filter(Boolean).join(' '); out+=`<span class="${cls}">${seg}</span>`; }
+    i=j;
+  }
+  return out;
+}
+function setTool(t){ QZ.tool = QZ.tool===t? null : t; renderExamQ(); attachMarkHandlers(); }
+function clearMarks(){ const m=curMarks(); for(const k in m)delete m[k]; renderExamQ(); attachMarkHandlers(); toast('Cleared marks on this question'); }
+function attachMarkHandlers(){
+  document.querySelectorAll('[data-mark]').forEach(el=>{
+    el.onmouseup = el.ontouchend = ()=>applySelection(el.getAttribute('data-mark'));
+  });
+  drawCalc();
+}
+function applySelection(region){
+  if(!QZ.tool) return;
+  const sel=window.getSelection(); if(!sel||sel.isCollapsed) return;
+  const el=document.querySelector(`[data-mark="${region}"]`); if(!el) return;
+  const range=sel.getRangeAt(0);
+  if(!el.contains(range.startContainer)||!el.contains(range.endContainer)) return;
+  // compute plain-text offsets within el
+  const full=el.textContent;
+  const pre=document.createRange(); pre.selectNodeContents(el); pre.setEnd(range.startContainer,range.startOffset);
+  const start=pre.toString().length;
+  const end=start+range.toString().length;
+  if(end<=start) return;
+  const m=curMarks(); m[region]=m[region]||[];
+  m[region].push({start,end,type:QZ.tool});
+  sel.removeAllRanges();
+  renderExamQ(); attachMarkHandlers();
+}
+
+/* ---- On-screen calculator ---- */
+function toggleCalc(){ QZ.calc=!QZ.calc; renderExamQ(); attachMarkHandlers(); }
+function drawCalc(){
+  document.getElementById('calcWin')?.remove();
+  if(!QZ.calc) return;
+  QZ.calcExpr=QZ.calcExpr||'';
+  const w=document.createElement('div'); w.className='calc'; w.id='calcWin';
+  w.style.left=(QZ.calcX??(window.innerWidth-280))+'px';
+  w.style.top=(QZ.calcY??90)+'px';
+  w.innerHTML=`
+    <div class="cbar" id="calcBar"><span>🖩 Calculator</span><button onclick="toggleCalc()">✕</button></div>
+    <div class="cdisp" id="calcDisp">${esc(QZ.calcExpr||'0')}</div>
+    <div class="ckeys">
+      <button class="fn" onclick="calcKey('C')">C</button>
+      <button class="fn" onclick="calcKey('back')">⌫</button>
+      <button class="fn" onclick="calcKey('(')">(</button>
+      <button class="fn" onclick="calcKey(')')">)</button>
+      <button onclick="calcKey('7')">7</button><button onclick="calcKey('8')">8</button><button onclick="calcKey('9')">9</button><button class="op" onclick="calcKey('/')">÷</button>
+      <button onclick="calcKey('4')">4</button><button onclick="calcKey('5')">5</button><button onclick="calcKey('6')">6</button><button class="op" onclick="calcKey('*')">×</button>
+      <button onclick="calcKey('1')">1</button><button onclick="calcKey('2')">2</button><button onclick="calcKey('3')">3</button><button class="op" onclick="calcKey('-')">−</button>
+      <button onclick="calcKey('0')">0</button><button onclick="calcKey('.')">.</button><button class="op" onclick="calcKey('%')">%</button><button class="op" onclick="calcKey('+')">+</button>
+      <button class="eq" style="grid-column:span 4" onclick="calcKey('=')">=</button>
+    </div>`;
+  document.body.appendChild(w);
+  dragify(w, document.getElementById('calcBar'));
+}
+function calcKey(k){
+  let e=QZ.calcExpr||'';
+  if(k==='C') e='';
+  else if(k==='back') e=e.slice(0,-1);
+  else if(k==='=') { e = safeCalc(e); }
+  else e+=k;
+  QZ.calcExpr=e;
+  const d=document.getElementById('calcDisp'); if(d)d.textContent=e||'0';
+}
+function safeCalc(expr){
+  if(!/^[0-9+\-*/%(). ]*$/.test(expr)) return 'Error';
+  try{ const v=Function('"use strict";return ('+expr.replace(/%/g,'/100')+')')(); 
+    if(v===Infinity||v!==v) return 'Error';
+    return (Math.round(v*1e8)/1e8).toString();
+  }catch(e){ return 'Error'; }
+}
+function dragify(box, handle){
+  let sx,sy,ox,oy,drag=false;
+  const down=e=>{drag=true;const p=e.touches?e.touches[0]:e;sx=p.clientX;sy=p.clientY;ox=box.offsetLeft;oy=box.offsetTop;e.preventDefault();};
+  const move=e=>{if(!drag)return;const p=e.touches?e.touches[0]:e;
+    let nx=ox+p.clientX-sx, ny=oy+p.clientY-sy;
+    nx=Math.max(0,Math.min(window.innerWidth-box.offsetWidth,nx));
+    ny=Math.max(0,Math.min(window.innerHeight-box.offsetHeight,ny));
+    box.style.left=nx+'px';box.style.top=ny+'px';QZ.calcX=nx;QZ.calcY=ny;};
+  const up=()=>drag=false;
+  handle.addEventListener('mousedown',down);handle.addEventListener('touchstart',down,{passive:false});
+  document.addEventListener('mousemove',move);document.addEventListener('touchmove',move,{passive:false});
+  document.addEventListener('mouseup',up);document.addEventListener('touchend',up);
+}
+
+/* break: returns the break config now available, or null */
+function breakAvailable(){
+  const brks=EXAMS[exam].breaks||[]; const done=QZ.idx+1; // questions completed up to current
+  for(let b=0;b<brks.length;b++){
+    if(!QZ.breaksUsed[b] && done>=brks[b].after) return {...brks[b],bi:b};
+  }
+  return null;
+}
+function startBreak(){
+  const br=breakAvailable(); if(!br) return;
+  QZ.breaksUsed[br.bi]=true;
+  document.getElementById('calcWin')?.remove();
+  if(QZ.timer)clearInterval(QZ.timer);           // exam clock pauses during break
+  let left=br.sec;
+  const draw=()=>{
+    view().innerHTML=`
+     <div class="exam-shell">
+      <div class="exam-bar"><span class="ttl">${EXAMS[exam].full} (${exam}) — Break</span><div class="cand">Allowed break</div></div>
+      <div class="break-screen">
+        <div style="font-size:14px;color:#cfe1f5;text-transform:uppercase;letter-spacing:.5px">Exam clock is paused</div>
+        <div id="bclk" class="bigclock ${left<60?'warn':''}">${fmt(left)}</div>
+        <p class="note2">You are on an allowed break. Your exam time is <b>not being deducted</b> right now. The break ends automatically when time runs out, or you can return early.</p>
+        <button class="ebtn warn" style="margin-top:18px" onclick="endBreak()">Resume exam</button>
+      </div>
+     </div>`;
+  };
+  draw();
+  QZ.breakTimer=setInterval(()=>{
+    left--; const el=document.getElementById('bclk');
+    if(el){el.textContent=fmt(left); el.classList.toggle('warn',left<60);}
+    if(left<=0){ endBreak(); }
+  },1000);
+}
+function endBreak(){
+  if(QZ.breakTimer){clearInterval(QZ.breakTimer);QZ.breakTimer=null;}
+  if(QZ.cfg.timeSec){ QZ.timer=setInterval(tick,1000); } // resume exam clock
+  renderExamQ();
+}
+function examReviewCleanup(){ document.getElementById('calcWin')?.remove(); }
+function pickExam(k){ QZ.answers[QZ.idx]=k; if(QZ.struck[QZ.idx][k]) delete QZ.struck[QZ.idx][k]; renderExamQ(); }
+function toggleStrike(k){ const s=QZ.struck[QZ.idx]; if(s[k])delete s[k]; else {s[k]=1; if(QZ.answers[QZ.idx]===k)QZ.answers[QZ.idx]=null;} renderExamQ(); }
+function toggleMark(){ QZ.marked[QZ.idx]=!QZ.marked[QZ.idx]; renderExamQ(); }
+function examNav(d){ QZ.idx=Math.max(0,Math.min(QZ.set.length-1,QZ.idx+d)); renderExamQ(); }
+
+function examReview(){
+  document.getElementById('calcWin')?.remove();
+  const {set,answers,marked}=QZ;
+  const cells=set.map((_,n)=>{
+    const ans=answers[n]!=null, mk=marked[n];
+    const cls = ans?'answered':'unanswered';
+    return `<button class="rg-cell ${cls}" onclick="examGoto(${n})">${n+1}${mk?'<span class="flag">🔖</span>':''}</button>`;
+  }).join("");
+  const unanswered=answers.filter(a=>a==null).length;
+  const flagged=marked.filter(Boolean).length;
+  view().innerHTML = `
+   <div class="exam-shell">
+    <div class="exam-bar">
+      <span class="ttl">${EXAMS[exam].full} (${exam}) — Question list</span>
+      <div class="cand">Review before submitting</div>
+    </div>
+    <div class="exam-status">
+      <span class="qcount">${unanswered} unanswered · ${flagged} flagged</span>
+      <span id="tmr" class="exam-clock ${QZ.left<300?'warn':''}"><span class="lbl">Time remaining</span><span class="val">${fmt(QZ.left)}</span></span>
+    </div>
+    <div class="exam-body">
+      <div class="exam-paper">
+        <p style="font-size:14px;color:#33414f;margin-top:0">Tap a question number to go back to it.</p>
+        <div class="legend">
+          <span><i style="background:#1456a0;border-color:#1456a0"></i> Answered</span>
+          <span><i style="background:#fff"></i> Unanswered</span>
+          <span><i style="background:#fff"></i> 🔖 Flagged</span>
+        </div>
+        <div class="review-grid">${cells}</div>
+      </div>
+    </div>
+    <div class="exam-foot">
+      <button class="ebtn alt" onclick="examGoto(${QZ.idx})">‹ Back to question</button>
+      <button class="ebtn warn" onclick="confirmSubmit()">Submit</button>
+    </div>
+   </div>`;
+}
+function examGoto(n){ QZ.idx=n; renderExamQ(); }
+function confirmSubmit(){
+  const unanswered=QZ.answers.filter(a=>a==null).length;
+  const msg = unanswered? `You still have ${unanswered} unanswered question(s). After submitting you cannot return. Submit now?`
+                        : 'After submitting you cannot return. Submit now?';
+  const m=document.createElement('div'); m.className='modal';
+  m.innerHTML=`<div class="box"><h2 style="margin:0 0 10px">Confirm submission</h2><p class="note" style="margin-bottom:20px">${msg}</p>
+    <div class="row" style="justify-content:center">
+      <button class="ebtn alt" onclick="this.closest('.modal').remove()">Keep working</button>
+      <button class="ebtn warn" onclick="this.closest('.modal').remove();submitExam(false)">Submit</button>
+    </div></div>`;
+  document.body.appendChild(m);
+}
+function submitExam(auto){
+  document.querySelectorAll('.modal').forEach(m=>m.remove());
+  document.getElementById('calcWin')?.remove();
+  if(QZ&&QZ.breakTimer){clearInterval(QZ.breakTimer);QZ.breakTimer=null;}
+  document.body.classList.remove('examing');
+  if(auto) toast('Time is up — the exam was submitted automatically.');
+  finishQuiz();
+}
+
+function finishQuiz(){
+  const {set,answers,cfg}=QZ; if(QZ.timer)clearInterval(QZ.timer);
+  let correct=0; const byDom={};
+  set.forEach(({q},n)=>{
+    byDom[q.dom]=byDom[q.dom]||{c:0,t:0}; byDom[q.dom].t++;
+    if(answers[n]===q.ans){correct++;byDom[q.dom].c++;}
+  });
+  const total=set.length, pct=Math.round(correct/total*100), passed=pct>=EXAMS[exam].pass*100;
+  store.attempts.push({exam, mode:cfg.mode, total, correct, byDom, ts:Date.now()});
+  saveStore();
+  const E=EXAMS[exam];
+  const bars=E.domains.filter(d=>byDom[d.key]).map(d=>{const x=byDom[d.key];const p=Math.round(x.c/x.t*100);
+    return `<div class="bar"><span class="name">${d.label}</span><span class="track"><i style="width:${p}%;background:${p>=70?'var(--good)':p>=50?'var(--accent)':'var(--bad)'}"></i></span><span class="pct">${x.c}/${x.t}</span></div>`;}).join("");
+  view().innerHTML = `
+    <h1>Results</h1>
+    <div class="card stat center" style="margin-bottom:18px;padding:30px">
+      <div class="scorebig ${passed?'pass':'fail'}">${pct}%</div>
+      <div class="lbl">${correct} / ${total} correct · ${passed?'PASS':'NOT PASS'} (cut score ${Math.round(E.pass*100)}%)</div>
+    </div>
+    <div class="card stat" style="margin-bottom:18px"><div class="lbl" style="margin-bottom:10px">Theo domain</div>${bars}</div>
+    <div class="row">
+      <button class="btn" onclick="reviewQuiz()">Review answers</button>
+      <button class="btn ghost" onclick="go('home')">Home</button>
+    </div>`;
+  QZ._done=true;
+}
+function reviewQuiz(){
+  const {set,answers}=QZ;
+  const html=set.map(({q,i},n)=>{
+    const sel=answers[n];
+    const opts=q.opts.map((o,k)=>{let cls='opt';if(k===q.ans)cls+=' correct';else if(k===sel)cls+=' wrong';return `<div class="${cls}"><span class="k">${'ABCD'[k]}.</span>${esc(o)}</div>`;}).join("");
+    return `<div class="card qbox" style="margin-bottom:14px"><div class="qmeta"><span class="dom">${domLabel(q.dom)}</span><span>Question ${n+1}${sel===null?' · blank':sel===q.ans?' · correct':' · wrong'}</span></div><div class="qtext">${esc(q.q)}</div>${opts}${q.ex?`<div class="expl"><b>Explanation:</b> ${esc(q.ex)}</div>`:''}</div>`;
+  }).join("");
+  view().innerHTML=`<button class="back" onclick="finishQuiz()">← Results</button><h1>Review answers</h1>${html}<button class="btn" onclick="go('home')">Home</button>`;
+}
+
+/* ---------- Flags & notes ---------- */
+function toggleFlag(id){ if(store.flags[id])delete store.flags[id]; else store.flags[id]=1; saveStore(); }
+function saveNote(id,v){ if(v.trim())store.notes[id]=v.trim(); else delete store.notes[id]; saveStore(); toast('Note saved'); }
+function resetStats(){ if(confirm('Clear all statistics data?')){store.attempts=[];saveStore();go('stats');} }
+
+/* ---------- Import ---------- */
+function setupDrop(){
+  const d=document.getElementById('drop'), f=document.getElementById('file');
+  f.onchange=e=>{ if(e.target.files[0]) readFile(e.target.files[0]); };
+  ['dragover','dragenter'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('drag');}));
+  ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('drag');}));
+  d.addEventListener('drop',e=>{ if(e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+}
+function readFile(file){
+  const r=new FileReader();
+  r.onload=()=>{ try{
+    let qs = file.name.toLowerCase().endsWith('.csv') ? parseCSV(r.result) : JSON.parse(r.result);
+    qs = validate(qs);
+    if(!qs.length) throw new Error('No valid questions');
+    bank[exam]=qs; saveBank(); toast(`Imported ${qs.length} questions into ${exam}`); go('home');
+  }catch(err){ toast('Error: '+err.message); } };
+  r.readAsText(file);
+}
+function validate(arr){
+  if(!Array.isArray(arr)) throw new Error('Data must be an array');
+  const valid=EXAMS[exam].domains.map(d=>d.key);
+  return arr.filter(q=>q&&q.q&&Array.isArray(q.opts)&&q.opts.length>=2&&Number.isInteger(q.ans)&&q.ans>=0&&q.ans<q.opts.length)
+    .map(q=>({dom:valid.includes(q.dom)?q.dom:valid[0], q:String(q.q), opts:q.opts.map(String), ans:q.ans, ex:q.ex?String(q.ex):''}));
+}
+function parseCSV(text){
+  const rows=csvRows(text); const head=rows.shift().map(h=>h.trim().toLowerCase());
+  return rows.filter(r=>r.length>1).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]);
+    return {dom:o.dom, q:o.q, opts:[o.opta,o.optb,o.optc,o.optd].filter(x=>x!=null&&x!==''), ans:(parseInt(o.ans,10)||1)-1, ex:o.ex||''};});
+}
+function csvRows(text){
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else{ if(c==='"')q=true; else if(c===','){row.push(cur);cur='';} else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++; if(cur!==''||row.length){row.push(cur);rows.push(row);row=[];cur='';} } else cur+=c; }
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  return rows;
+}
+
+/* ---------- Helpers ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function trendSVG(data){
+  if(!data.length) return '<span class="note">No trend data yet.</span>';
+  const W=560,H=140,p=28; const n=data.length;
+  const x=i=>p+(n<=1?0:(W-2*p)*i/(n-1)); const y=v=>H-p-(H-2*p)*v/100;
+  const pts=data.map((v,i)=>[x(i),y(v)]);
+  const line=pts.map((pt,i)=>(i?'L':'M')+pt[0].toFixed(1)+' '+pt[1].toFixed(1)).join(' ');
+  const dots=pts.map(pt=>`<circle class="dt" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="3.5"/>`).join('');
+  const grid=[0,50,70,100].map(v=>`<line class="ax" x1="${p}" y1="${y(v)}" x2="${W-p}" y2="${y(v)}"/><text x="2" y="${y(v)+4}">${v}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet">${grid}<path class="ln" d="${line}"/>${dots}</svg>`;
+}
+
+go('home');
+</script>
+</body>
+</html>
